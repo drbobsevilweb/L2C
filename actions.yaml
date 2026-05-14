@@ -1,0 +1,46 @@
+ACTIONS:
+  - ACTION_ID: ACTION_INJECT_OFS_ORDER
+    NAME: Inject OFS Order
+   ubmit orchestration request    PURPOSE: Trigger recovery workflow
+    TOOLS: SI
+    STEPS:
+      - Open SI
+      - Search task ID
+      - Select Retry
+      - Submit
+    EXPECTED_RESULT: Order reprocessed
+    WARNINGS:
+      - Do NOT retry repeatedly
+  - ACTION_ID: ACTION_SEARCH_VMAS
+    NAME: Search VMAS Mailbox
+    PURPOSE: Validate mailbox ownership
+    TOOLS: Primus
+    STEPS:
+      - Open Primus
+      - Search DN
+      - Check mailbox
+    EXPECTED_RESULT: Mailbox identified
+    WARNINGS:
+      - Check nuisance mailbox
+  - ACTION_ID: ACTION_VALIDATE_COS
+    NAME: Validate COS
+    PURPOSE: Confirm correct COS value
+    TOOLS: Primus
+    STEPS:
+      - Check COS field
+      - Confirm valid COS
+    EXPECTED_RESULT: COS validated
+    WARNINGS:
+      - Escalate if BT_CV
+    TOOLS: AIB
+    STEPS:
+      - Open AIB
+      - Search for DN
+      - Open OFS Injection
+      - Apply area code update
+      - Submit order
+    EXPECTED_RESULT: Recovery workflow triggered
+    WARNINGS:
+      - Do NOT repeat injection multiple times
+  - ACTION_ID: ACTION_RETRY_SI_ORDER
+    NAME: Retry SI Order

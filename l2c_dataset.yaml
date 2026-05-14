@@ -1,0 +1,30 @@
+ERRORS:
+  - ERROR_CODE: 404
+    CONTEXTS:
+      - CONTEXT: L2C_PROVIDE
+        DISPLAY_NAME: "L2C Provide"
+        DESCRIPTION: Order not found in orchestration layer
+        CHECKS:
+          - Validate order exists in SI
+          - Check AIB provisioning state
+        ACTIONS:
+          - ACTION_INJECT_OFS_ORDER
+      - CONTEXT: L2C_MODIFY
+        DISPLAY_NAME: "L2C Modify"
+        DESCRIPTION: Modify request cannot locate existing service
+        CHECKS:
+          - Validate service exists
+          - Check SI task details
+        ACTIONS:
+          - ACTION_RETRY_SI_ORDER
+  - ERROR_CODE: 0503520000
+    CONTEXTS:
+      - CONTEXT: L2C_PROVIDE
+        DISPLAY_NAME: "L2C Provide"
+        DESCRIPTION: VMAS mailbox conflict detected
+        CHECKS:
+          - Validate mailbox in Primus
+          - Check COS value
+        ACTIONS:
+          - ACTION_SEARCH_VMAS
+          - ACTION_VALIDATE_COS
